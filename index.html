@@ -1,0 +1,1420 @@
+<!DOCTYPE html>
+<!-- Rewritten downloadable copy generated from uploaded index_ultimate(4).html -->
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vibe Coding 少年創作課｜Scratch × AI × Coding 暑期實戰營</title>
+  <meta name="description" content="Vibe Coding 少年創作課，讓孩子從 Scratch、AI 到網頁與遊戲創作，用作品建立自信、邏輯力與未來學習力。" />
+  <meta property="og:title" content="Vibe Coding 少年創作課｜從小程式力，未來大能力" />
+  <meta property="og:description" content="電子名片、抽獎工具、互動遊戲、個人作品發表，讓孩子把想法做成作品。" />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#16a3ff" />
+
+  <style>
+    :root{
+      --ink:#102033;
+      --muted:#5a6a7f;
+      --blue:#1677ff;
+      --sky:#1dcfff;
+      --cyan:#4df1ff;
+      --purple:#7c3aed;
+      --pink:#ff5ab3;
+      --orange:#ff8a00;
+      --yellow:#ffe866;
+      --green:#37d67a;
+      --white:#ffffff;
+      --surface:rgba(255,255,255,.78);
+      --surface-strong:rgba(255,255,255,.94);
+      --line:rgba(22,119,255,.16);
+      --shadow:0 24px 80px rgba(16,32,51,.14);
+      --shadow-soft:0 18px 50px rgba(22,119,255,.12);
+      --radius:28px;
+      --max:1180px;
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      color:var(--ink);
+      font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+      background:
+        radial-gradient(circle at 8% 5%, rgba(77,241,255,.48), transparent 28%),
+        radial-gradient(circle at 90% 6%, rgba(255,90,179,.28), transparent 26%),
+        radial-gradient(circle at 20% 72%, rgba(255,232,102,.32), transparent 25%),
+        linear-gradient(135deg,#f7fcff 0%,#ebf7ff 45%,#fff6fb 100%);
+      overflow-x:hidden;
+    }
+
+    body::before{
+      content:"";
+      position:fixed;
+      inset:0;
+      z-index:-3;
+      background-image:
+        linear-gradient(rgba(22,119,255,.07) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(22,119,255,.07) 1px, transparent 1px);
+      background-size:44px 44px;
+      mask-image:linear-gradient(to bottom, black 0%, rgba(0,0,0,.72) 58%, transparent 100%);
+      pointer-events:none;
+    }
+
+    body::after{
+      content:"";
+      position:fixed;
+      width:560px;
+      height:560px;
+      right:-220px;
+      bottom:-220px;
+      border-radius:50%;
+      background:radial-gradient(circle,rgba(124,58,237,.20),transparent 68%);
+      z-index:-2;
+      pointer-events:none;
+    }
+
+    a{color:inherit;text-decoration:none}
+    img,svg{max-width:100%;display:block}
+    button,input,select,textarea{font:inherit}
+
+    .container{width:min(var(--max), calc(100% - 36px)); margin-inline:auto}
+    .glass{
+      background:var(--surface);
+      border:1px solid rgba(255,255,255,.75);
+      box-shadow:var(--shadow-soft);
+      backdrop-filter:blur(20px);
+    }
+    .card{
+      border-radius:var(--radius);
+      background:var(--surface-strong);
+      border:1px solid var(--line);
+      box-shadow:var(--shadow-soft);
+    }
+    .lift{
+      transition:transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+    }
+    .lift:hover{
+      transform:translateY(-7px);
+      box-shadow:0 28px 90px rgba(22,119,255,.20);
+      border-color:rgba(29,207,255,.48);
+    }
+    .gradient-text{
+      background:linear-gradient(95deg,#0263ff 0%,#00b8ff 30%,#7c3aed 65%,#ff5ab3 100%);
+      -webkit-background-clip:text;
+      background-clip:text;
+      color:transparent;
+    }
+    .section{padding:92px 0}
+    .section-title{
+      max-width:820px;
+      margin:0 auto 42px;
+      text-align:center;
+    }
+    .eyebrow{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:8px 14px;
+      border-radius:999px;
+      background:rgba(255,255,255,.78);
+      border:1px solid rgba(22,119,255,.18);
+      color:#0b67c9;
+      font-size:14px;
+      font-weight:900;
+      box-shadow:0 12px 36px rgba(22,119,255,.10);
+    }
+    h1,h2,h3,p{margin-top:0}
+    h1{
+      margin:20px 0 18px;
+      font-size:clamp(42px, 7.5vw, 86px);
+      line-height:.98;
+      letter-spacing:-3px;
+      font-weight:1000;
+    }
+    h2{
+      margin:16px 0 16px;
+      font-size:clamp(30px, 4.4vw, 54px);
+      line-height:1.08;
+      letter-spacing:-1.8px;
+      font-weight:1000;
+    }
+    h3{
+      margin:0 0 10px;
+      font-size:24px;
+      line-height:1.25;
+      font-weight:1000;
+    }
+    .lead{
+      color:var(--muted);
+      font-size:clamp(17px,2vw,21px);
+      line-height:1.85;
+      font-weight:650;
+    }
+    .small{font-size:14px;color:var(--muted);line-height:1.7}
+
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+      min-height:54px;
+      padding:14px 24px;
+      border-radius:18px;
+      border:0;
+      cursor:pointer;
+      font-weight:1000;
+      transition:transform .22s ease, box-shadow .22s ease, background .22s ease;
+      user-select:none;
+    }
+    .btn-primary{
+      color:white;
+      background:linear-gradient(135deg,#0da9ff,#1665ff 48%,#7c3aed);
+      box-shadow:0 18px 44px rgba(22,101,255,.32);
+    }
+    .btn-primary:hover{transform:translateY(-2px);box-shadow:0 24px 60px rgba(22,101,255,.42)}
+    .btn-soft{
+      color:#0b57ba;
+      background:rgba(255,255,255,.82);
+      border:1px solid rgba(22,119,255,.17);
+      box-shadow:0 14px 36px rgba(22,119,255,.10);
+    }
+    .btn-soft:hover{transform:translateY(-2px);background:#fff}
+    .btn-line{
+      border:1px solid rgba(255,255,255,.32);
+      color:white;
+      background:rgba(255,255,255,.10);
+    }
+    .btn-line:hover{background:rgba(255,255,255,.18);transform:translateY(-2px)}
+
+    .topbar{
+      position:fixed;
+      top:0;
+      left:0;
+      right:0;
+      z-index:90;
+      padding:14px 0;
+      pointer-events:none;
+    }
+    .nav{
+      pointer-events:auto;
+      border-radius:24px;
+      min-height:66px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:18px;
+      padding:12px 14px 12px 18px;
+    }
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      font-weight:1000;
+      letter-spacing:-.4px;
+      white-space:nowrap;
+    }
+    .brand-mark{
+      width:42px;
+      height:42px;
+      display:grid;
+      place-items:center;
+      border-radius:16px;
+      color:#fff;
+      background:linear-gradient(135deg,#1dcfff,#1677ff,#7c3aed);
+      box-shadow:0 14px 32px rgba(22,119,255,.25);
+      font-weight:1000;
+    }
+    .nav-links{
+      display:flex;
+      gap:22px;
+      align-items:center;
+      color:#516175;
+      font-size:14px;
+      font-weight:900;
+    }
+    .nav-links a:hover{color:var(--blue)}
+
+    .hero{
+      position:relative;
+      min-height:100vh;
+      padding:138px 0 80px;
+      display:grid;
+      align-items:center;
+    }
+    .hero-inner{
+      display:grid;
+      grid-template-columns:1.02fr .98fr;
+      gap:42px;
+      align-items:center;
+    }
+    .hero-actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}
+    .hero-stats{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:12px;
+      margin-top:30px;
+      max-width:620px;
+    }
+    .stat{
+      padding:18px 14px;
+      border-radius:22px;
+      text-align:center;
+    }
+    .stat b{
+      display:block;
+      font-size:28px;
+      color:#0f67dd;
+      line-height:1;
+      font-weight:1000;
+    }
+    .stat span{display:block;margin-top:7px;font-size:13px;color:var(--muted);font-weight:900}
+
+    .hero-visual{
+      position:relative;
+      min-height:620px;
+    }
+    .orb{
+      position:absolute;
+      border-radius:999px;
+      filter:blur(12px);
+      opacity:.75;
+      animation:float 7s ease-in-out infinite;
+    }
+    .orb.one{width:110px;height:110px;left:8%;top:5%;background:rgba(77,241,255,.48)}
+    .orb.two{width:150px;height:150px;right:1%;top:10%;background:rgba(255,90,179,.28);animation-delay:-2s}
+    .orb.three{width:130px;height:130px;left:8%;bottom:4%;background:rgba(255,232,102,.42);animation-delay:-3.5s}
+
+    .device{
+      position:absolute;
+      inset:54px 20px 76px 34px;
+      border-radius:38px;
+      background:#101b36;
+      color:#ddf7ff;
+      box-shadow:0 34px 110px rgba(16,27,54,.34);
+      overflow:hidden;
+      transform:rotate(-2deg);
+      animation:float 7.5s ease-in-out infinite;
+      border:8px solid rgba(255,255,255,.88);
+    }
+    .device-top{
+      padding:16px 18px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      background:#071126;
+      color:#8eeaff;
+      font:800 13px/1 "SFMono-Regular",Consolas,monospace;
+    }
+    .traffic{display:flex;gap:8px}
+    .traffic i{width:12px;height:12px;border-radius:50%;display:block}
+    .traffic i:nth-child(1){background:#ff6b6b}
+    .traffic i:nth-child(2){background:#ffd166}
+    .traffic i:nth-child(3){background:#37d67a}
+    .code{
+      padding:30px;
+      font:700 17px/1.9 "SFMono-Regular",Consolas,monospace;
+    }
+    .code .pink{color:#ff8bd1}
+    .code .cyan{color:#59e9ff}
+    .code .green{color:#7dfab7}
+    .code .yellow{color:#ffe866}
+    .game-screen{
+      margin:8px 28px 26px;
+      border-radius:28px;
+      background:linear-gradient(180deg,#e5fbff,#f8fdff 55%,#dbfce9);
+      min-height:180px;
+      position:relative;
+      overflow:hidden;
+      border:1px solid rgba(255,255,255,.5);
+    }
+    .game-screen::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      background-image:
+        radial-gradient(circle at 16% 25%, #ffe866 0 12px, transparent 13px),
+        radial-gradient(circle at 78% 22%, #fff 0 22px, transparent 23px),
+        radial-gradient(circle at 90% 36%, #fff 0 14px, transparent 15px);
+    }
+    .plane{
+      position:absolute;
+      width:86px;
+      height:86px;
+      left:45px;
+      top:58px;
+      filter:drop-shadow(0 14px 16px rgba(22,119,255,.25));
+      animation:fly 2.7s ease-in-out infinite;
+    }
+    .pipe{
+      position:absolute;
+      right:58px;
+      bottom:0;
+      width:44px;
+      height:102px;
+      border-radius:14px 14px 0 0;
+      background:linear-gradient(180deg,#37d67a,#20b467);
+    }
+    .coin{
+      position:absolute;
+      right:150px;
+      top:68px;
+      width:34px;
+      height:34px;
+      border-radius:50%;
+      background:#ffe866;
+      box-shadow:inset 0 0 0 6px #ffb700;
+      animation:pulse 1.6s ease-in-out infinite;
+    }
+
+    .floating-card{
+      position:absolute;
+      z-index:3;
+      border-radius:24px;
+      padding:15px 17px;
+      display:flex;
+      gap:12px;
+      align-items:center;
+      font-weight:1000;
+      box-shadow:0 20px 58px rgba(16,32,51,.16);
+      animation:float 6s ease-in-out infinite;
+    }
+    .floating-card .emoji{font-size:30px}
+    .floating-card small{display:block;color:var(--muted);font-size:12px;margin-top:3px}
+    .fc1{left:0;top:250px;background:#fff;animation-delay:-1s}
+    .fc2{right:0;top:405px;background:#fff;animation-delay:-2.2s}
+    .fc3{left:72px;bottom:10px;background:#fff;animation-delay:-3.5s}
+
+    .ticker{
+      overflow:hidden;
+      padding:18px 0;
+      background:rgba(255,255,255,.55);
+      border-block:1px solid rgba(22,119,255,.12);
+      backdrop-filter:blur(12px);
+    }
+    .ticker-track{
+      width:max-content;
+      display:flex;
+      gap:18px;
+      animation:marquee 32s linear infinite;
+    }
+    .ticker span{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      border-radius:999px;
+      padding:10px 16px;
+      background:white;
+      color:#0b67c9;
+      font-weight:1000;
+      box-shadow:0 10px 24px rgba(22,119,255,.08);
+      white-space:nowrap;
+    }
+
+    .pain-grid{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:22px;
+    }
+    .pain{
+      padding:28px;
+      min-height:286px;
+      position:relative;
+      overflow:hidden;
+    }
+    .pain::after{
+      content:"";
+      position:absolute;
+      width:150px;
+      height:150px;
+      right:-50px;
+      top:-60px;
+      border-radius:50%;
+      background:rgba(29,207,255,.18);
+    }
+    .pain .icon{
+      width:68px;
+      height:68px;
+      display:grid;
+      place-items:center;
+      border-radius:24px;
+      background:linear-gradient(135deg,#e8f8ff,#ffffff);
+      border:1px solid rgba(22,119,255,.12);
+      font-size:34px;
+      margin-bottom:18px;
+      position:relative;
+      z-index:1;
+    }
+    .pain p{color:var(--muted);line-height:1.8;font-weight:650}
+
+    .compare{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:22px;
+      align-items:stretch;
+    }
+    .compare-box{
+      padding:28px;
+      position:relative;
+      overflow:hidden;
+    }
+    .compare-box.dark{
+      background:#101b36;
+      color:white;
+      border:0;
+    }
+    .compare-box.dark p,.compare-box.dark li{color:#cbe7ff}
+    .compare ul{margin:20px 0 0;padding:0;list-style:none;display:grid;gap:12px}
+    .compare li{
+      display:flex;
+      gap:10px;
+      align-items:flex-start;
+      color:var(--muted);
+      font-weight:700;
+      line-height:1.65;
+    }
+    .check,.cross{
+      flex:0 0 26px;
+      width:26px;
+      height:26px;
+      border-radius:50%;
+      display:grid;
+      place-items:center;
+      color:white;
+      font-size:14px;
+      font-weight:1000;
+      margin-top:1px;
+    }
+    .check{background:var(--green)}
+    .cross{background:#ff6b6b}
+
+    .ability-grid{
+      display:grid;
+      grid-template-columns:repeat(5,1fr);
+      gap:16px;
+    }
+    .ability{
+      padding:24px 18px;
+      text-align:center;
+      min-height:214px;
+    }
+    .ability .bubble{
+      width:70px;
+      height:70px;
+      display:grid;
+      place-items:center;
+      margin:0 auto 16px;
+      border-radius:26px;
+      font-size:34px;
+      background:linear-gradient(135deg,#e9fbff,#fff7d8);
+      box-shadow:inset 0 0 0 1px rgba(22,119,255,.10);
+    }
+    .ability p{
+      color:var(--muted);
+      line-height:1.65;
+      font-size:14px;
+      font-weight:650;
+    }
+
+    .works{
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:18px;
+    }
+    .work{
+      padding:18px;
+      overflow:hidden;
+    }
+    .work-visual{
+      height:164px;
+      border-radius:24px;
+      background:linear-gradient(135deg,#e5fbff,#fff7d8);
+      display:grid;
+      place-items:center;
+      margin-bottom:18px;
+      position:relative;
+      overflow:hidden;
+    }
+    .work-visual::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      background-image:linear-gradient(rgba(22,119,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(22,119,255,.08) 1px,transparent 1px);
+      background-size:18px 18px;
+    }
+    .work-visual svg{
+      position:relative;
+      width:110px;
+      height:110px;
+      filter:drop-shadow(0 16px 16px rgba(22,119,255,.15));
+    }
+    .work p{color:var(--muted);line-height:1.7;font-size:14px;font-weight:650}
+
+    .course-shell{
+      padding:26px;
+      overflow:hidden;
+    }
+    .tabs{
+      display:flex;
+      justify-content:center;
+      gap:12px;
+      flex-wrap:wrap;
+      margin-bottom:28px;
+    }
+    .tab{
+      border:1px solid rgba(22,119,255,.18);
+      background:#fff;
+      color:#4e6378;
+      border-radius:18px;
+      padding:14px 18px;
+      font-weight:1000;
+      cursor:pointer;
+      transition:.2s ease;
+    }
+    .tab.active{
+      color:white;
+      background:linear-gradient(135deg,#16a3ff,#1665ff,#7c3aed);
+      box-shadow:0 18px 45px rgba(22,101,255,.25);
+    }
+    .course-list{
+      display:grid;
+      gap:16px;
+    }
+    .lesson{
+      display:grid;
+      grid-template-columns:96px 1fr auto;
+      gap:18px;
+      align-items:center;
+      border-radius:24px;
+      padding:18px;
+      background:#fff;
+      border:1px solid rgba(22,119,255,.12);
+      box-shadow:0 14px 36px rgba(22,119,255,.08);
+    }
+    .lesson-date{
+      height:86px;
+      border-radius:22px;
+      display:grid;
+      place-items:center;
+      text-align:center;
+      color:#0b67c9;
+      background:#e9f8ff;
+      font-weight:1000;
+      line-height:1.15;
+    }
+    .lesson-date b{display:block;font-size:25px}
+    .lesson h3{font-size:23px;margin-bottom:8px}
+    .lesson p{margin:0;color:var(--muted);font-weight:650;line-height:1.7}
+    .tag{
+      display:inline-flex;
+      align-items:center;
+      gap:6px;
+      padding:8px 12px;
+      border-radius:999px;
+      background:#f3f9ff;
+      color:#0b67c9;
+      border:1px solid rgba(22,119,255,.12);
+      font-size:13px;
+      font-weight:1000;
+      white-space:nowrap;
+    }
+
+    .journey{
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:18px;
+      counter-reset:steps;
+    }
+    .journey-card{
+      padding:26px;
+      position:relative;
+    }
+    .journey-card::before{
+      counter-increment:steps;
+      content:"0" counter(steps);
+      display:block;
+      width:46px;
+      height:46px;
+      display:grid;
+      place-items:center;
+      border-radius:16px;
+      color:white;
+      background:linear-gradient(135deg,#1dcfff,#1665ff);
+      font-weight:1000;
+      margin-bottom:18px;
+    }
+    .journey-card p{color:var(--muted);line-height:1.75;font-weight:650}
+
+    .testimonial-wrap{
+      overflow:hidden;
+      padding:6px 0 18px;
+    }
+    .testimonial-track{
+      width:max-content;
+      display:flex;
+      gap:18px;
+      animation:marquee 34s linear infinite;
+    }
+    .testimonial-track:hover{animation-play-state:paused}
+    .review{
+      width:360px;
+      padding:24px;
+      border-radius:28px;
+    }
+    .review p{color:var(--muted);line-height:1.85;font-weight:650}
+    .review b{display:block;margin-top:16px;color:#0b67c9}
+
+    .register{
+      background:#101b36;
+      color:white;
+      position:relative;
+      overflow:hidden;
+      border-radius:42px;
+      padding:48px;
+      box-shadow:0 36px 120px rgba(16,27,54,.28);
+    }
+    .register::before{
+      content:"";
+      position:absolute;
+      width:420px;
+      height:420px;
+      right:-110px;
+      top:-190px;
+      border-radius:50%;
+      background:radial-gradient(circle,rgba(29,207,255,.34),transparent 70%);
+    }
+    .register::after{
+      content:"";
+      position:absolute;
+      width:360px;
+      height:360px;
+      left:-140px;
+      bottom:-160px;
+      border-radius:50%;
+      background:radial-gradient(circle,rgba(255,90,179,.22),transparent 70%);
+    }
+    .register-inner{
+      position:relative;
+      z-index:1;
+      display:grid;
+      grid-template-columns:1.08fr .92fr;
+      gap:30px;
+      align-items:stretch;
+    }
+    .register .lead{color:#cbe7ff}
+    .info-grid{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:14px;
+      margin-top:26px;
+    }
+    .info-card{
+      padding:18px;
+      border-radius:22px;
+      background:rgba(255,255,255,.10);
+      border:1px solid rgba(255,255,255,.14);
+    }
+    .info-card b{display:block;color:#8eeaff;margin-bottom:7px}
+    .info-card span{color:#e4f6ff;line-height:1.65;font-weight:650;font-size:14px}
+    .enroll-card{
+      padding:26px;
+      border-radius:30px;
+      background:rgba(255,255,255,.10);
+      border:1px solid rgba(255,255,255,.16);
+      backdrop-filter:blur(14px);
+    }
+    .qrbox{
+      height:168px;
+      border-radius:26px;
+      display:grid;
+      place-items:center;
+      margin:20px 0;
+      color:#8eeaff;
+      font-weight:1000;
+      text-align:center;
+      line-height:1.5;
+      border:2px dashed rgba(142,234,255,.7);
+      background:
+        linear-gradient(rgba(142,234,255,.12) 1px,transparent 1px),
+        linear-gradient(90deg,rgba(142,234,255,.12) 1px,transparent 1px),
+        rgba(255,255,255,.06);
+      background-size:20px 20px;
+    }
+
+
+    .enroll-pitch{
+      padding:24px;
+      border-radius:26px;
+      background:linear-gradient(135deg,rgba(255,255,255,.16),rgba(142,234,255,.08));
+      border:1px solid rgba(255,255,255,.16);
+      box-shadow:inset 0 0 0 1px rgba(142,234,255,.08);
+    }
+    .enroll-pitch h3{
+      font-size:30px;
+      line-height:1.25;
+      margin-bottom:14px;
+    }
+    .enroll-pitch p{
+      color:#dff7ff;
+      line-height:1.9;
+      font-weight:700;
+      margin-bottom:16px;
+    }
+    .enroll-points{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:12px;
+      margin:18px 0 0;
+    }
+    .enroll-point{
+      border-radius:18px;
+      padding:14px;
+      background:rgba(255,255,255,.10);
+      border:1px solid rgba(255,255,255,.14);
+      color:#eafaff;
+      font-weight:900;
+      line-height:1.5;
+    }
+    .map-box{
+      height:210px;
+      border-radius:24px;
+      overflow:hidden;
+      border:1px solid rgba(255,255,255,.18);
+      margin:18px 0 14px;
+      background:rgba(255,255,255,.08);
+      box-shadow:0 18px 46px rgba(0,0,0,.16);
+    }
+    .map-box iframe{
+      width:100%;
+      height:100%;
+      border:0;
+      display:block;
+      filter:saturate(1.08) contrast(1.02);
+    }
+
+    .faq-list{display:grid;gap:14px;max-width:860px;margin:0 auto}
+    details{
+      border-radius:24px;
+      background:var(--surface-strong);
+      border:1px solid rgba(22,119,255,.14);
+      box-shadow:var(--shadow-soft);
+      overflow:hidden;
+    }
+    summary{
+      list-style:none;
+      cursor:pointer;
+      padding:22px 24px;
+      font-size:19px;
+      font-weight:1000;
+      display:flex;
+      justify-content:space-between;
+      gap:20px;
+      align-items:center;
+    }
+    summary::-webkit-details-marker{display:none}
+    summary::after{
+      content:"＋";
+      color:#0b67c9;
+      font-size:25px;
+      line-height:1;
+    }
+    details[open] summary::after{content:"－"}
+    details p{
+      margin:0;
+      padding:0 24px 24px;
+      color:var(--muted);
+      line-height:1.8;
+      font-weight:650;
+    }
+
+    .poster-preview{
+      width:min(100%, 820px);
+      margin:38px auto 0;
+      border-radius:34px;
+      padding:26px;
+      background:linear-gradient(160deg,#ffffff 0%,#e6f9ff 46%,#fff5d4 100%);
+      border:1px solid rgba(22,119,255,.16);
+      box-shadow:0 30px 90px rgba(22,119,255,.16);
+      position:relative;
+      overflow:hidden;
+    }
+    .poster-preview::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      opacity:.35;
+      background-image:linear-gradient(rgba(22,119,255,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(22,119,255,.16) 1px,transparent 1px);
+      background-size:24px 24px;
+    }
+    .poster-content{
+      position:relative;
+      z-index:1;
+      display:grid;
+      grid-template-columns:1.12fr .88fr;
+      gap:20px;
+      align-items:center;
+    }
+    .poster-mini{
+      border-radius:26px;
+      padding:20px;
+      background:#fff;
+      border:1px solid rgba(22,119,255,.12);
+    }
+    .poster-mini h3{font-size:30px;letter-spacing:-1px}
+    .poster-mini p{color:var(--muted);line-height:1.75;font-weight:700}
+    .poster-icons{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:12px;
+    }
+    .poster-icon{
+      border-radius:22px;
+      min-height:112px;
+      background:#fff;
+      display:grid;
+      place-items:center;
+      font-size:42px;
+      border:1px solid rgba(22,119,255,.12);
+    }
+
+    footer{
+      padding:44px 0 92px;
+      color:#617289;
+      text-align:center;
+      font-size:14px;
+      font-weight:700;
+    }
+    .mobile-cta{
+      position:fixed;
+      display:none;
+      left:0;
+      right:0;
+      bottom:0;
+      z-index:100;
+      padding:12px 16px calc(12px + env(safe-area-inset-bottom));
+      background:rgba(255,255,255,.92);
+      border-top:1px solid rgba(22,119,255,.14);
+      backdrop-filter:blur(18px);
+    }
+
+    @keyframes float{
+      0%,100%{transform:translateY(0)}
+      50%{transform:translateY(-16px)}
+    }
+    @keyframes fly{
+      0%,100%{transform:translateY(0) rotate(-2deg)}
+      50%{transform:translateY(-16px) rotate(3deg)}
+    }
+    @keyframes pulse{
+      0%,100%{transform:scale(1);opacity:1}
+      50%{transform:scale(1.12);opacity:.82}
+    }
+    @keyframes marquee{
+      from{transform:translateX(0)}
+      to{transform:translateX(-50%)}
+    }
+
+    @media (max-width:980px){
+      .hero-inner,.register-inner,.compare,.poster-content{grid-template-columns:1fr}
+      .hero-visual{min-height:560px}
+      .device{inset:36px 12px 90px}
+      .pain-grid,.works,.journey{grid-template-columns:1fr 1fr}
+      .ability-grid{grid-template-columns:repeat(3,1fr)}
+      .lesson{grid-template-columns:78px 1fr}
+      .lesson .tag{grid-column:2}
+      .nav-links{display:none}
+    }
+
+    @media (max-width:640px){
+      .container{width:min(100% - 24px, var(--max))}
+      .topbar{padding:10px 0}
+      .nav{min-height:58px;border-radius:18px;padding:9px 10px}
+      .brand span:last-child{display:none}
+      .nav .btn{min-height:42px;padding:10px 14px;border-radius:14px;font-size:13px}
+      .hero{padding-top:112px}
+      h1{letter-spacing:-1.6px}
+      .section{padding:68px 0}
+      .hero-stats,.pain-grid,.works,.journey,.info-grid,.ability-grid{grid-template-columns:1fr}
+      .hero-visual{min-height:500px}
+      .device{inset:34px 0 88px;border-width:6px;border-radius:30px}
+      .code{font-size:13px;padding:22px}
+      .game-screen{min-height:150px;margin:4px 18px 22px}
+      .floating-card{padding:12px 13px;font-size:14px}
+      .fc1{top:218px}
+      .fc2{top:374px}
+      .fc3{left:18px}
+      .lesson{grid-template-columns:1fr;gap:12px}
+      .lesson-date{height:auto;min-height:74px}
+      .lesson .tag{grid-column:auto;justify-content:center}
+      .register{padding:28px 20px;border-radius:30px}
+      .mobile-cta{display:block}
+      body{padding-bottom:78px}
+      .review{width:310px}
+      .enroll-points{grid-template-columns:1fr}
+      .map-box{height:190px}
+    }
+
+    @media print{
+      body{background:white;padding:0}
+      .topbar,.mobile-cta,.ticker,.btn,.faq-list,footer{display:none!important}
+      .section{padding:18px 0}
+      .poster-preview{box-shadow:none;border:0;width:100%;margin:0;break-inside:avoid}
+    }
+  </style>
+</head>
+
+<body>
+  <!--
+    Vibe Coding Ultimate Landing Page｜正式招生版
+    地址、電話、上課時間與 Google 地圖已更新。
+  -->
+
+  <header class="topbar">
+    <div class="container">
+      <nav class="nav glass">
+        <a class="brand" href="#top" aria-label="Vibe Coding 首頁">
+          <span class="brand-mark">V</span>
+          <span>Vibe Coding 少年創作課</span>
+        </a>
+        <div class="nav-links" aria-label="頁面導覽">
+          <a href="#why">家長痛點</a>
+          <a href="#works">作品成果</a>
+          <a href="#course">課程梯次</a>
+          <a href="#faq">FAQ</a>
+        </div>
+        <a class="btn btn-primary" href="#register">立即卡位</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-inner">
+        <div>
+          <span class="eyebrow">🚀 Scratch × AI × Coding｜暑期實戰創作營</span>
+          <h1>
+            從小程式力，<br>
+            打開孩子的<br>
+            <span class="gradient-text">未來大能力</span>
+          </h1>
+          <p class="lead">
+            這不是讓孩子死背程式碼的課，而是讓孩子用 AI 與程式把想法做成作品：
+            <strong>創意電子名片、上課抽獎機、經典空戰、Flappy Bird、個人遊戲發表</strong>。
+            家長看得見成果，孩子玩得出自信。
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#register">幫孩子預約席次 →</a>
+            <a class="btn btn-soft" href="#course">查看暑期課表</a>
+          </div>
+
+          <div class="hero-stats">
+            <div class="stat glass"><b>0→1</b><span>零基礎也能做作品</span></div>
+            <div class="stat glass"><b>AI</b><span>學會正確協作</span></div>
+            <div class="stat glass"><b>5力</b><span>邏輯、創意、表達一次養成</span></div>
+          </div>
+        </div>
+
+        <div class="hero-visual" aria-label="程式創作主視覺">
+          <div class="orb one"></div>
+          <div class="orb two"></div>
+          <div class="orb three"></div>
+
+          <div class="device">
+            <div class="device-top">
+              <div class="traffic"><i></i><i></i><i></i></div>
+              <span>my-first-game.js</span>
+            </div>
+            <div class="code">
+              <div><span class="pink">const</span> kid = <span class="yellow">"小小創作者"</span>;</div>
+              <div><span class="pink">let</span> idea = <span class="yellow">"我的第一個遊戲"</span>;</div>
+              <div><span class="cyan">AI</span>.help( idea );</div>
+              <div><span class="green">create</span>({ logic, art, story });</div>
+            </div>
+            <div class="game-screen">
+              <svg class="plane" viewBox="0 0 100 100" aria-hidden="true">
+                <path d="M50 10 L63 46 L92 58 L65 69 L50 92 L35 69 L8 58 L37 46 Z" fill="#1677ff"/>
+                <path d="M50 10 L55 50 L50 92 L35 69 L8 58 L37 46 Z" fill="#1dcfff"/>
+                <circle cx="50" cy="55" r="8" fill="#ffe866"/>
+              </svg>
+              <div class="coin"></div>
+              <div class="pipe"></div>
+            </div>
+          </div>
+
+          <div class="floating-card fc1">
+            <span class="emoji">🎮</span>
+            <div>遊戲創作<small>把愛玩變會做</small></div>
+          </div>
+          <div class="floating-card fc2">
+            <span class="emoji">🤖</span>
+            <div>AI 協作<small>會問、會改、會判斷</small></div>
+          </div>
+          <div class="floating-card fc3">
+            <span class="emoji">🎤</span>
+            <div>作品發表<small>練自信與表達</small></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track">
+        <span>✨ 每堂都有成果</span><span>🎮 從遊戲帶入邏輯</span><span>🤖 AI 不是代寫，是助手</span><span>🧩 問題拆解與除錯</span><span>🎤 個人作品發表</span><span>🌐 網頁與互動工具</span>
+        <span>✨ 每堂都有成果</span><span>🎮 從遊戲帶入邏輯</span><span>🤖 AI 不是代寫，是助手</span><span>🧩 問題拆解與除錯</span><span>🎤 個人作品發表</span><span>🌐 網頁與互動工具</span>
+      </div>
+    </div>
+
+    <section id="why" class="section">
+      <div class="container">
+        <div class="section-title">
+          <span class="eyebrow">🎯 直擊家長最在意的三件事</span>
+          <h2>孩子不是不愛學，<br><span class="gradient-text">只是需要有感的學習入口</span></h2>
+          <p class="lead">孩子喜歡玩遊戲、看影片、用 AI，這些不一定是缺點。關鍵是把「被動使用科技」轉成「主動創造科技」。</p>
+        </div>
+
+        <div class="pain-grid">
+          <article class="pain card lift">
+            <div class="icon">📱</div>
+            <h3>不想讓孩子只會滑手機？</h3>
+            <p>課程把孩子熟悉的數位世界變成創作材料，讓他理解畫面、互動、邏輯與規則是怎麼做出來的。</p>
+          </article>
+          <article class="pain card lift">
+            <div class="icon">😵‍💫</div>
+            <h3>擔心程式太難、學不會？</h3>
+            <p>不從艱深語法開始，而是從孩子看得懂的任務進入：按鈕、角色、分數、抽籤、遊戲關卡。</p>
+          </article>
+          <article class="pain card lift">
+            <div class="icon">🏆</div>
+            <h3>擔心上完沒有成果？</h3>
+            <p>每一堂都以作品為目標，最後能完成個人作品發表，讓孩子真正感受到「這是我做的」。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:20px">
+      <div class="container">
+        <div class="compare">
+          <article class="compare-box card">
+            <span class="eyebrow">一般孩子常見狀態</span>
+            <h2>會用工具，<br>但不知道怎麼創造</h2>
+            <ul>
+              <li><span class="cross">×</span>看到 AI 很新奇，卻只會複製答案。</li>
+              <li><span class="cross">×</span>喜歡遊戲，卻不知道遊戲規則怎麼被設計。</li>
+              <li><span class="cross">×</span>遇到錯誤就放棄，缺少拆解與除錯經驗。</li>
+            </ul>
+          </article>
+          <article class="compare-box card dark">
+            <span class="eyebrow" style="background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.16);color:#8eeaff">Vibe Coding 課後目標</span>
+            <h2>從玩家，<br>變成小小創作者</h2>
+            <ul>
+              <li><span class="check">✓</span>能用 AI 發想、比較、修改，完成更好的作品。</li>
+              <li><span class="check">✓</span>能理解互動工具與遊戲背後的規則與邏輯。</li>
+              <li><span class="check">✓</span>能練習表達自己的設計想法與學習收穫。</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="abilities" class="section">
+      <div class="container">
+        <div class="section-title">
+          <span class="eyebrow">🌱 不只學程式，更養成未來能力</span>
+          <h2>孩子會帶走的五種能力</h2>
+          <p class="lead">課程用作品帶動學習，把抽象的邏輯能力變成看得見的任務與成果。</p>
+        </div>
+        <div class="ability-grid">
+          <article class="ability card lift"><div class="bubble">💡</div><h3>想像力</h3><p>把腦中的點子轉成畫面、互動和作品。</p></article>
+          <article class="ability card lift"><div class="bubble">🧩</div><h3>邏輯力</h3><p>學會條件、順序、規則與問題拆解。</p></article>
+          <article class="ability card lift"><div class="bubble">🤖</div><h3>AI力</h3><p>會提問、會比較、會修改，不盲目依賴。</p></article>
+          <article class="ability card lift"><div class="bubble">🔧</div><h3>修正力</h3><p>錯誤不是失敗，是測試與改良的開始。</p></article>
+          <article class="ability card lift"><div class="bubble">🎤</div><h3>表達力</h3><p>練習介紹作品、玩法和自己的創作想法。</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="works" class="section">
+      <div class="container">
+        <div class="section-title">
+          <span class="eyebrow">🖼️ 課程作品一看就懂</span>
+          <h2>每堂課都做得出東西，<br><span class="gradient-text">孩子更有成就感</span></h2>
+        </div>
+
+        <div class="works">
+          <article class="work card lift">
+            <div class="work-visual">
+              <svg viewBox="0 0 100 100" aria-hidden="true">
+                <rect x="14" y="22" width="72" height="54" rx="12" fill="#bae6fd" stroke="#1677ff" stroke-width="5"/>
+                <circle cx="34" cy="44" r="10" fill="#ffe866"/>
+                <rect x="50" y="36" width="26" height="6" rx="3" fill="#102033"/>
+                <rect x="50" y="50" width="32" height="6" rx="3" fill="#102033"/>
+                <path d="M24 68h52" stroke="#7c3aed" stroke-width="6" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h3>創意電子名片</h3>
+            <p>認識網頁區塊、文字層級、配色與個人介紹。</p>
+          </article>
+
+          <article class="work card lift">
+            <div class="work-visual">
+              <svg viewBox="0 0 100 100" aria-hidden="true">
+                <rect x="18" y="18" width="64" height="64" rx="18" fill="#ffe866" stroke="#ff8a00" stroke-width="5"/>
+                <circle cx="50" cy="48" r="18" fill="#fff"/>
+                <text x="50" y="56" text-anchor="middle" font-size="25" font-weight="1000" fill="#ff5a1f">?</text>
+                <rect x="34" y="70" width="32" height="8" rx="4" fill="#1dcfff"/>
+              </svg>
+            </div>
+            <h3>上課抽獎機</h3>
+            <p>學習按鈕事件、隨機邏輯與互動回饋。</p>
+          </article>
+
+          <article class="work card lift">
+            <div class="work-visual">
+              <svg viewBox="0 0 100 100" aria-hidden="true">
+                <rect x="8" y="8" width="84" height="84" rx="20" fill="#dbeafe"/>
+                <path d="M50 16l11 33 27 10-25 8-13 25-13-25-25-8 27-10z" fill="#1677ff"/>
+                <path d="M50 16l2 42-2 34-13-25-25-8 27-10z" fill="#1dcfff"/>
+                <circle cx="26" cy="26" r="4" fill="#ff8a00"/>
+                <circle cx="75" cy="34" r="4" fill="#ff8a00"/>
+              </svg>
+            </div>
+            <h3>1943 空戰</h3>
+            <p>拆解角色移動、敵機生成、碰撞與計分。</p>
+          </article>
+
+          <article class="work card lift">
+            <div class="work-visual">
+              <svg viewBox="0 0 100 100" aria-hidden="true">
+                <rect x="10" y="14" width="80" height="72" rx="18" fill="#cffafe"/>
+                <circle cx="42" cy="50" r="18" fill="#ffe866" stroke="#ff8a00" stroke-width="4"/>
+                <polygon points="58,48 80,40 66,58" fill="#ff8a00"/>
+                <circle cx="37" cy="45" r="3.5" fill="#102033"/>
+                <rect x="18" y="22" width="12" height="28" rx="5" fill="#37d67a"/>
+                <rect x="18" y="64" width="12" height="20" rx="5" fill="#37d67a"/>
+              </svg>
+            </div>
+            <h3>Flappy Bird</h3>
+            <p>理解點擊反應、重力、障礙物與分數設計。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="course" class="section">
+      <div class="container">
+        <div class="section-title">
+          <span class="eyebrow">📅 暑期實戰梯次</span>
+          <h2>七月三堂精選，八月四堂完整發表</h2>
+          <p class="lead">日期依你提供的課表整理；七月以快速入門與經典遊戲為主，八月加入個人遊戲開發與成果發表。</p>
+        </div>
+
+        <div class="course-shell card">
+          <div class="tabs" role="tablist" aria-label="梯次切換">
+            <button class="tab active" id="tab-july" type="button" onclick="switchCourse('july')">七月｜星際開發者</button>
+            <button class="tab" id="tab-aug" type="button" onclick="switchCourse('aug')">八月｜未來創意家</button>
+          </div>
+
+          <div class="course-list" id="course-july">
+            <article class="lesson">
+              <div class="lesson-date"><span>7月</span><b>6</b><span>週一</span></div>
+              <div><h3>魔法覺醒：創意電子名片</h3><p>從個人介紹出發，完成第一個可以展示與分享的網頁作品。</p></div>
+              <span class="tag">HTML / CSS / 自我表達</span>
+            </article>
+            <article class="lesson">
+              <div class="lesson-date"><span>7月</span><b>13</b><span>週一</span></div>
+              <div><h3>實用工具：上課抽獎機</h3><p>用按鈕、隨機與清單資料，做出班級也能用的小工具。</p></div>
+              <span class="tag">JavaScript / 隨機 / 互動</span>
+            </article>
+            <article class="lesson">
+              <div class="lesson-date"><span>7月</span><b>20</b><span>週一</span></div>
+              <div><h3>經典重現：1943 空戰</h3><p>學習角色移動、碰撞判斷、敵機生成與分數系統。</p></div>
+              <span class="tag">Game Logic / 關卡挑戰</span>
+            </article>
+          </div>
+
+          <div class="course-list" id="course-aug" hidden>
+            <article class="lesson">
+              <div class="lesson-date"><span>8月</span><b>3</b><span>週一</span></div>
+              <div><h3>魔法覺醒：創意電子名片</h3><p>從零開始完成個人網頁作品，建立設計感與作品呈現能力。</p></div>
+              <span class="tag">作品入口 / 網頁設計</span>
+            </article>
+            <article class="lesson">
+              <div class="lesson-date"><span>8月</span><b>10</b><span>週一</span></div>
+              <div><h3>選擇障礙治療機</h3><p>將生活問題變成互動工具，練習條件判斷與使用者體驗。</p></div>
+              <span class="tag">工具設計 / UI 思考</span>
+            </article>
+            <article class="lesson">
+              <div class="lesson-date"><span>8月</span><b>17</b><span>週一</span></div>
+              <div><h3>點擊神話：Flappy Bird</h3><p>練習重力、跳躍、障礙物、碰撞與計分，理解遊戲迴圈。</p></div>
+              <span class="tag">Game Loop / 經典機制</span>
+            </article>
+            <article class="lesson">
+              <div class="lesson-date"><span>8月</span><b>24</b><span>週一</span></div>
+              <div><h3>個人遊戲開發與發表</h3><p>整合前面所學，完成個人作品並上台介紹設計、玩法與創作想法。</p></div>
+              <span class="tag">成果發表 / 自信舞台</span>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:20px">
+      <div class="container">
+        <div class="section-title">
+          <span class="eyebrow">🧭 學習流程</span>
+          <h2>不是抄答案，而是一步步做出來</h2>
+        </div>
+        <div class="journey">
+          <article class="journey-card card lift"><h3>看懂任務</h3><p>先理解今天要做什麼、作品要解決什麼問題。</p></article>
+          <article class="journey-card card lift"><h3>拆解步驟</h3><p>把功能拆成畫面、按鈕、角色、規則與資料。</p></article>
+          <article class="journey-card card lift"><h3>AI 協作</h3><p>學會提問、比較、修改，讓 AI 成為創作助手。</p></article>
+          <article class="journey-card card lift"><h3>發表修正</h3><p>展示作品、聽取回饋，再讓作品變得更完整。</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:22px">
+      <div class="container">
+        <div class="section-title">
+          <span class="eyebrow">💬 家長與學員回饋</span>
+          <h2>從「我不會」到「我想再做一個」</h2>
+        </div>
+      </div>
+      <div class="testimonial-wrap">
+        <div class="testimonial-track">
+          <article class="review card"><p>「原本以為程式很硬，沒想到孩子回家一直展示作品，還說下次想自己加功能。」</p><b>— 小四家長</b></article>
+          <article class="review card"><p>「老師不是叫孩子照抄，而是讓他想：為什麼這裡會動？這點很棒。」</p><b>— 小五家長</b></article>
+          <article class="review card"><p>「孩子第一次主動說要把作品拿給爸爸看，這種成就感比考高分還珍貴。」</p><b>— 國一家長</b></article>
+          <article class="review card"><p>「我最喜歡做遊戲，因為可以自己改角色、改速度，失敗也很好玩！」</p><b>— 學員回饋</b></article>
+          <article class="review card"><p>「AI 不是幫我寫完，而是幫我想到更多做法，我覺得自己變厲害了。」</p><b>— 學員回饋</b></article>
+          <article class="review card"><p>「原本以為程式很硬，沒想到孩子回家一直展示作品，還說下次想自己加功能。」</p><b>— 小四家長</b></article>
+          <article class="review card"><p>「老師不是叫孩子照抄，而是讓他想：為什麼這裡會動？這點很棒。」</p><b>— 小五家長</b></article>
+          <article class="review card"><p>「孩子第一次主動說要把作品拿給爸爸看，這種成就感比考高分還珍貴。」</p><b>— 國一家長</b></article>
+          <article class="review card"><p>「我最喜歡做遊戲，因為可以自己改角色、改速度，失敗也很好玩！」</p><b>— 學員回饋</b></article>
+          <article class="review card"><p>「AI 不是幫我寫完，而是幫我想到更多做法，我覺得自己變厲害了。」</p><b>— 學員回饋</b></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:32px">
+      <div class="container">
+        <div class="section-title">
+          <span class="eyebrow">✨ 孩子的第一個 AI 創作舞台</span>
+          <h2>讓孩子把想像變作品，<br><span class="gradient-text">把興趣變成看得見的能力</span></h2>
+          <p class="lead">這個暑假，不只是玩電腦，而是學會用 AI 發想、用程式實作、用作品表達自己。從一個小工具、一款小遊戲開始，讓孩子在完成作品的過程中建立邏輯力、創造力與自信心。</p>
+        </div>
+
+        <div class="poster-preview">
+          <div class="poster-content">
+            <div class="poster-mini">
+              <span class="eyebrow">AI × 程式 × 遊戲 × 成果發表</span>
+              <h3>這個暑假，讓孩子做出自己的第一個作品！</h3>
+              <p>從電子名片、抽獎機到遊戲創作，每堂課都有看得見的成果，讓孩子從「我不會」變成「這是我做的！」</p>
+            </div>
+            <div class="poster-icons">
+              <div class="poster-icon">🪪</div>
+              <div class="poster-icon">🎲</div>
+              <div class="poster-icon">✈️</div>
+              <div class="poster-icon">🐤</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="register" class="section">
+      <div class="container">
+        <div class="register">
+          <div class="register-inner">
+            <div>
+              <span class="eyebrow" style="background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.16);color:#8eeaff">🔥 名額有限，建議提前預約</span>
+              <h2>把暑假變成孩子的<br><span style="color:#8eeaff">第一個作品集起點</span></h2>
+              <p class="lead">適合想培養邏輯、創意、表達與 AI 素養的孩子。用任務帶入觀念，讓孩子在做作品的過程中自然學會思考。</p>
+
+              <div class="info-grid">
+                <div class="info-card"><b>適合對象</b><span>國小中高年級～國中，零基礎可參加</span></div>
+                <div class="info-card"><b>課程形式</b><span>任務實作、AI 輔助、遊戲創作、作品發表</span></div>
+                <div class="info-card"><b>課程日期與時間</b><span>七月：7/6、7/13、7/20<br>八月：8/3、8/10、8/17、8/24<br>上課時間：14:00～16:00</span></div>
+                <div class="info-card"><b>地點與電話</b><span>高雄市廣西路88號<br>0918-651-516</span></div>
+              </div>
+            </div>
+
+            <div class="enroll-card">
+              <div class="enroll-pitch">
+                <h3>這個暑假，讓孩子把靈感做成真正看得見的作品。</h3>
+                <p>孩子喜歡遊戲、AI 與電腦，正是培養未來能力的最好入口。Vibe Coding 不是讓孩子坐著聽，而是一步步完成作品：從想法、設計、程式邏輯到上台發表，讓家長看見孩子的專注、自信與成長。</p>
+                <p>每一次完成作品，孩子都會更相信自己：「我不只是使用科技的人，我也能創造科技。」</p>
+                <div class="enroll-points">
+                  <div class="enroll-point">🚀 14:00～16:00<br>黃金兩小時實作</div>
+                  <div class="enroll-point">🎮 每堂完成任務<br>成果看得見</div>
+                  <div class="enroll-point">🤖 AI 正確協作<br>不是只複製答案</div>
+                  <div class="enroll-point">🎤 作品發表練習<br>培養表達自信</div>
+                </div>
+              </div>
+              <div class="map-box" aria-label="高雄市廣西路88號 Google 地圖">
+                <iframe title="高雄市廣西路88號 Google 地圖" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=%E9%AB%98%E9%9B%84%E5%B8%82%E5%BB%A3%E8%A5%BF%E8%B7%AF88%E8%99%9F&output=embed"></iframe>
+              </div>
+              <a class="btn btn-primary" href="tel:0918651516" style="width:100%">立即電話預約：0918-651-516</a>
+              <a class="btn btn-line" href="https://www.google.com/maps/search/?api=1&query=%E9%AB%98%E9%9B%84%E5%B8%82%E5%BB%A3%E8%A5%BF%E8%B7%AF88%E8%99%9F" target="_blank" rel="noopener" style="width:100%;margin-top:12px">開啟 Google 地圖導航</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="section">
+      <div class="container">
+        <div class="section-title">
+          <span class="eyebrow">FAQ 常見問題</span>
+          <h2>家長報名前最想知道</h2>
+        </div>
+
+        <div class="faq-list">
+          <details>
+            <summary>零基礎可以參加嗎？</summary>
+            <p>可以。課程會從任務和作品開始，不要求孩子先會寫程式。老師會把觀念拆成孩子能理解的小步驟。</p>
+          </details>
+          <details>
+            <summary>會不會只是玩遊戲？</summary>
+            <p>不是。遊戲是學習入口，課程會引導孩子理解角色、規則、條件判斷、迴圈、分數與除錯。</p>
+          </details>
+          <details>
+            <summary>AI 會不會讓孩子偷懶？</summary>
+            <p>課程會強調「AI 是助手，不是代寫」。孩子會練習提問、判斷、修改與整合，培養 AI 時代真正需要的使用素養。</p>
+          </details>
+          <details>
+            <summary>課後能帶走什麼？</summary>
+            <p>孩子會帶走實作作品、創作經驗、發表能力與對程式邏輯的基本理解。八月梯次更安排個人遊戲開發與發表。</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <strong>Vibe Coding 少年創作課</strong><br>
+      Scratch × AI × Coding｜讓孩子用作品看見自己的可能
+    </div>
+  </footer>
+
+  <div class="mobile-cta">
+    <a class="btn btn-primary" href="tel:0918651516" style="width:100%">立即電話預約：0918-651-516</a>
+  </div>
+
+  <script>
+    function switchCourse(month){
+      const july = document.getElementById("course-july");
+      const aug = document.getElementById("course-aug");
+      const tabJuly = document.getElementById("tab-july");
+      const tabAug = document.getElementById("tab-aug");
+
+      const showJuly = month === "july";
+      july.hidden = !showJuly;
+      aug.hidden = showJuly;
+      tabJuly.classList.toggle("active", showJuly);
+      tabAug.classList.toggle("active", !showJuly);
+    }
+  </script>
+</body>
+</html>
